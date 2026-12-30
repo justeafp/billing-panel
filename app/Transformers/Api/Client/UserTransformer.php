@@ -1,0 +1,35 @@
+<?php
+
+namespace Everest\Transformers\Api\Client;
+
+use Everest\Models\User;
+use Everest\Transformers\Api\Transformer;
+
+class UserTransformer extends Transformer
+{
+    /**
+     * Return the resource name for the JSONAPI output.
+     */
+    public function getResourceName(): string
+    {
+        return User::RESOURCE_NAME;
+    }
+
+    /**
+     * Transforms a User model into a representation that can be shown to regular
+     * users of the API.
+     */
+    public function transform(User $model): array
+    {
+        return [
+            'uuid' => $model->uuid,
+            'identifier' => $model->uuid,
+            'username' => $model->username,
+            'email' => $model->email,
+            'image' => $model->avatar_url,
+            '2fa_enabled' => $model->use_totp,
+            'rcoin_balance' => (float) $model->rcoin_balance,
+            'created_at' => $model->created_at->toIso8601String(),
+        ];
+    }
+}
