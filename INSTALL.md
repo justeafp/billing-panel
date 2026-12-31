@@ -10,7 +10,7 @@ Panduan lengkap untuk memasang panel **Rensth** (Laravel + React) beserta **land
 bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh)
 ```
 
-> Pilih menu: install panel, install Wings, install panel + Wings di mesin yang sama, atau uninstall. Installer tersedia di folder `installer/` dan `install.sh`; contoh mode unattended ada di [README.md](README.md#-instalasi-cepat-auto-installer). Panduan manual di bawah tetap berlaku jika ingin mengatur semuanya sendiri.
+> Pilih menu: install panel, install Wings, install panel + Wings di mesin yang sama, atau uninstall. Installer tersedia di folder `installer/` dan `install.sh`; contoh mode unattended ada di [README.md](README.md#-instalasi-auto-installer). Panduan manual di bawah tetap berlaku jika ingin mengatur semuanya sendiri.
 
 ---
 
@@ -257,6 +257,18 @@ server {
         proxy_buffering on;
     }
 
+    # Subrequest internal: cek apakah cookie sesi panel masih valid.
+    location = /_rensth_auth {
+        internal;
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param REQUEST_URI /_rensth/auth;
+        fastcgi_param QUERY_STRING "";
+        fastcgi_param HTTP_PROXY "";
+    }
+
     location @landing {
         proxy_pass http://127.0.0.1:3100;
         proxy_http_version 1.1;
@@ -315,6 +327,7 @@ sudo systemctl enable --now php8.4-fpm
 ```
 
 > Jika landing belum dipasang, hapus blok `proxy_pass` ke `127.0.0.1:3100` agar `/` dilayani Laravel.
+> Blok `location = /_rensth_auth` dipakai landing page untuk memeriksa apakah cookie sesi panel masih valid (`/_rensth/auth`).
 > Untuk HTTPS, tambahkan sertifikat (mis. Certbot) lalu sesuaikan `APP_URL`.
 
 ---

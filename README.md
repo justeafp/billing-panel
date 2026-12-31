@@ -20,9 +20,11 @@ Rensth is the hosting panel behind [rensth.ai.id](https://rensth.ai.id). It mana
 
 Customers pick a plan, choose a location, pay, and their server is deployed automatically. Admins manage users, nodes, products and branding from one admin area.
 
-## ⚡ Instalasi Cepat (Auto Installer)
+## 🚀 Instalasi (Auto Installer)
 
-Cara paling gampang untuk memasang Rensth di server baru (fresh install): jalankan installer interaktif sebagai root di **Debian 12/13** atau **Ubuntu 22.04/24.04**.
+Ada **auto installer** bergaya [pterodactyl-installer](https://github.com/pterodactyl-installer/pterodactyl-installer): satu perintah, menu interaktif, tinggal pilih mau install panel, Wings, keduanya, atau uninstall.
+
+Jalankan sebagai **root** di server baru (**Debian 12/13** atau **Ubuntu 22.04/24.04**):
 
 ```bash
 bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh)
@@ -47,7 +49,7 @@ bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/ins
 
 Yang dilakukan installer **panel**:
 
-- Install dependency: PHP 8.4 (repo Sury/ondrej), MariaDB, Redis, Nginx, Composer, Node.js 22 + pnpm, dan Rust (untuk landing page).
+- Install dependency: PHP 8.4 (repo Sury untuk Debian / PPA ondrej untuk Ubuntu), MariaDB, Redis, Nginx, Composer, Node.js 22 + pnpm, dan Rust (untuk build landing page).
 - Clone repository ke `/var/www/rensth`, membuat database + user, menulis `.env`, generate `APP_KEY`, lalu menjalankan migrasi & seeder.
 - Membuat akun admin awal (email, username, password ditanyakan).
 - Build frontend React/Vite ke `public/build` (±3–4 menit).
@@ -59,7 +61,7 @@ Yang dilakukan installer **Wings**:
 
 - Install Docker dan binary Wings terbaru ke `/usr/local/bin/wings`.
 - Memasang `wings.service`.
-- Opsional: konfigurasi otomatis lewat `wings configure` memakai Application API key panel, atau salin YAML dari **Admin → Nodes → Configuration** ke `/etc/pterodactyl/config.yml`.
+- Opsional: konfigurasi otomatis lewat `wings configure` memakai Application API key panel (menu **Admin → API**, centang izin read nodes), atau salin YAML dari **Admin → Nodes → Configuration** ke `/etc/pterodactyl/config.yml`.
 
 Mode tanpa tanya-tanya (unattended) untuk otomasi:
 
@@ -96,9 +98,9 @@ Log installer tersimpan di `/var/log/rensth-installer.log`. Panduan manual langk
 - **Landing page** - Rust + axum (`landing/`), reads data from the panel database.
 - **Frontend** - React, TypeScript, Tailwind CSS.
 
-## 🚀 Running the panel
+## 🛠️ Development
 
-Panduan instalasi lengkap (panel, landing page Rust, Wings, Nginx, Web Hosting, DDoS Monitor): lihat [INSTALL.md](INSTALL.md).
+Panduan instalasi manual lengkap (tanpa installer), Web Hosting, DDoS Monitor, dan troubleshooting: lihat [INSTALL.md](INSTALL.md).
 
 For development:
 
