@@ -11,6 +11,35 @@ php artisan rensth:notify-update
 
 Gunakan `--dry-run` untuk melihat payload sebelum dikirim.
 
+## 2026-12-31 - Node test aktif, domain Cloudflare, paket 2 GB & 3 GB, dan DDoS Monitor
+
+- **Node test Wings aktif**: Wings v1.13.6 terpasang dan berjalan sebagai layanan `wings.service` di node "Node Test" (FQDN 127.0.0.1, port daemon 8080, SFTP 2022) dengan 10 alokasi port. Panel terhubung ke Wings dan siap dipakai uji coba.
+- **Egg Nginx bisa berjalan di Wings**: image `rensth/nginx-webhost:alpine` (turunan `nginx:alpine`) dengan entrypoint yang menjalankan perintah startup panel, dan konfirmasi status running lewat output `start worker process`. Server uji "Test Website" berhasil di-install dan bisa diakses di port 8081.
+- **Domain milik sendiri + TXT verifikasi**: halaman **Domain** di sidebar server Nginx sekarang menampilkan tabel record DNS yang perlu ditambahkan sendiri di Cloudflare: A record `@` dan `www`, plus TXT verifikasi kepemilikan (`_rensth.<domain>`), lengkap dengan tombol salin, tombol **Cek DNS Sekarang**, catatan **DNS only** untuk Cloudflare, dan peringatan port.
+- **Paket 2 GB dan 3 GB**: paket **Standar 2 GB** (Rp 6.000/bulan) kembali tersedia untuk semua kategori, ditambah paket **Rekomendasi 3 GB** (Rp 9.000/bulan) yang diberi badge "Rekomendasi" agar tidak lag. Landing page menampilkan 4 kartu harga: Starter 1 GB, Standar 2 GB, Rekomendasi 3 GB, Pro 4 GB.
+- **DDoS Monitor di admin**: menu baru **DDoS** di admin untuk mencatat serangan berjalan/selesai, melihat ringkasan, mengaktifkan notifikasi webhook realtime ke Discord, mengatur URL webhook khusus DDoS, mengirim tes webhook, dan mengirim ulang laporan per serangan.
+- **Halaman publik `/ddos`**: halaman ringan di landing yang menampilkan rekapan serangan DDoS — statistik ringkas, grafik 14 hari terakhir (jumlah serangan per hari dan garis puncak Gbps), daftar serangan yang sedang berjalan, dan tabel serangan selesai. Halaman publik hanya menampilkan rekapan, tidak pernah mengirim webhook.
+
+## 2026-12-31 - Web Hosting Nginx dengan pengaturan domain di sidebar
+
+- **Kategori Web Hosting**: ditambahkan nest "Web Hosting" dengan egg "Nginx Website" (docker `nginx:alpine`) dan tiga paket Starter, Standar, serta Pro dengan logo Nginx.
+- **Menu Domain di sidebar server**: khusus server Nginx, sidebar server menampilkan menu **Domain** di bagian Configuration untuk mengatur domain website langsung dari panel (menu Startup biasa disembunyikan untuk server web hosting).
+- **Halaman Domain**: berisi input domain utama, tabel panduan DNS A record (`@` dan `www` ke IP server), info port server, pratinjau tautan website, serta pengingat restart. Domain divalidasi dan disimpan ke variabel egg `DOMAIN`.
+- **Egg Nginx fleksibel**: startup memakai `start.sh` yang menghasilkan `nginx.conf` dari template berisi `DOMAIN` dan `SERVER_PORT`, lalu menjalankan Nginx dengan root folder `public/`; file `public/index.html` contoh dibuat otomatis saat install.
+- **Landing dan toko**: kartu Nginx Website dan filter Web Hosting muncul di landing page, paket Web Hosting ikut tampil di toko dengan logo Nginx.
+
+## 2026-12-31 - Landing page baru, dashboard di /dashboard, dan toko lebih rapi
+
+- **Landing page baru**: halaman publik di `/` dengan hero interaktif, marquee game, statistik server, spesifikasi hardware (AMD Ryzen 9 9900X3D, AMD EPYC 7723, Anti-DDoS Path.net & GCore, NVMe SSD & DDR5, uplink 1–10 Gbps, region Indonesia & Singapura), logo asli tiap game, dan modal detail game berisi daftar harga.
+- **Spotlight wildcard**: kartu animasi di landing yang bergantian menampilkan game bolak-balik lengkap dengan logo, kategori, deskripsi, dan harga mulai; bisa diklik untuk membuka detail game.
+- **Daftar harga diringkas**: paket dengan harga dan spesifikasi sama untuk banyak kategori digabung menjadi 3 kartu (Starter, Standar, Pro) dengan pill kategori, jadi tidak ada daftar paket berulang.
+- **Dashboard pindah ke /dashboard**: `/` selalu menampilkan landing page untuk semua pengunjung; dashboard ada di `/dashboard`, sidebar punya tautan "Landing Page" untuk kembali ke `/`, dan redirect setelah login/logout sudah disesuaikan.
+- **Rekomendasi paket**: paket Standar diubah menjadi 3 GB RAM / 7 GB disk seharga Rp 9.000/bulan untuk game server; logika "Paling hemat" memilih paket 3 GB untuk game server dan 2 GB untuk bot.
+- **Logo toko muncul**: ikon kategori dan produk di halaman Toko sekarang memakai logo game asli (sebelumnya kotak kosong karena berisi nama ikon FontAwesome).
+- **Statistik landing**: angka jumlah game dan kategori kini dirender statis dari server, tidak lagi memakai animasi count-up yang bisa berubah-ubah.
+- **Webhook update aman**: URL webhook Discord dipindah dari `config/modules/updates.php` ke `.env` (`UPDATE_WEBHOOK_URL`) sehingga tidak ikut tampil saat kode diunggah ke GitHub.
+- **Notifikasi update**: daftar update di panel dan webhook Discord diperbarui dengan seluruh perubahan di atas.
+
 ## 2026-12-31 - Rcoin jadi pembayaran utama, pembatalan top-up, dan embed Discord baru
 
 - **Rcoin jadi pembayaran utama** di checkout dan halaman perpanjangan server: tombol Rcoin tampil pertama, QRIS menjadi opsi kedua. Kalau saldo belum cukup, muncul tautan cepat untuk top up.

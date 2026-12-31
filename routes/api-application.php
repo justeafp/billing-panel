@@ -167,6 +167,24 @@ Route::middleware([AdminSubject::class])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
+    | DDoS Monitor Controller Routes
+    |--------------------------------------------------------------------------
+    |
+    | Endpoint: /api/application/ddos
+    |
+    */
+    Route::group(['prefix' => '/ddos'], function () {
+        Route::get('/', [Application\Ddos\DdosController::class, 'index']);
+        Route::post('/', [Application\Ddos\DdosController::class, 'store']);
+        Route::put('/settings', [Application\Ddos\DdosController::class, 'updateSettings']);
+        Route::post('/test', [Application\Ddos\DdosController::class, 'test']);
+        Route::patch('/{attack}', [Application\Ddos\DdosController::class, 'update']);
+        Route::delete('/{attack}', [Application\Ddos\DdosController::class, 'destroy']);
+        Route::post('/{attack}/notify', [Application\Ddos\DdosController::class, 'notify']);
+    });
+
+    /*
+    |--------------------------------------------------------------------------
     | API Controller Routes
     |--------------------------------------------------------------------------
     |

@@ -12,6 +12,7 @@ const UsersContainer = lazy(() => import('@server/users/UsersContainer'));
 const BackupContainer = lazy(() => import('@server/backups/BackupContainer'));
 const NetworkContainer = lazy(() => import('@server/network/NetworkContainer'));
 const StartupContainer = lazy(() => import('@server/startup/StartupContainer'));
+const DomainContainer = lazy(() => import('@server/startup/DomainContainer'));
 const ServerActivityLogContainer = lazy(() => import('@server/ServerActivityLogContainer'));
 const ServerBillingContainer = lazy(() => import('@server/billing/ServerBillingContainer'));
 const UpgradeContainer = lazy(() => import('@server/billing/UpgradeContainer'));
@@ -61,11 +62,19 @@ const server: ServerRouteDefinition[] = [
         icon: Icon.WifiIcon,
         category: 'configuration',
     }),
+    route('domain', DomainContainer, {
+        permission: 'startup.read',
+        name: 'Domain',
+        icon: Icon.GlobeAltIcon,
+        category: 'configuration',
+        condition: flags => (flags.eggFeatures || []).includes('webhost'),
+    }),
     route('startup/*', StartupContainer, {
         permission: 'startup.*',
         name: 'Startup',
         icon: Icon.PlayIcon,
         category: 'configuration',
+        condition: flags => !(flags.eggFeatures || []).includes('webhost'),
     }),
     route('activity/*', ServerActivityLogContainer, {
         permission: 'activity.*',

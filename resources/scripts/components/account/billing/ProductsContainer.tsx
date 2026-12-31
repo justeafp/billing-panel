@@ -26,11 +26,19 @@ const gib = (mb: number) => (mb <= 0 ? 'Unlimited' : `${+(mb / 1024).toFixed(1)}
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** The paid product with the lowest price per GB of memory: an honest "best value" marker. */
-function bestValue(products: Product[]): number | null {
+function bestValue(products: Product[], categoryName = ''): number | null {
     const paid = products.filter(p => p.price > 0 && p.limits.memory > 0);
-    if (paid.length < 2) return null;
+    if (paid.length === 0) return null;
 
-    return paid.reduce((best, p) => (p.price / p.limits.memory < best.price / best.limits.memory ? p : best)).id;
+    // Recommended plan: 3 GB for game servers, 2 GB for bots.
+    const target = /bot/i.test(categoryName) ? 2048 : 3072;
+
+    return paid.reduce((best, p) => {
+        const diff = Math.abs(p.limits.memory - target);
+        const bestDiff = Math.abs(best.limits.memory - target);
+        if (diff !== bestDiff) return diff < bestDiff ? p : best;
+        return p.price / p.limits.memory < best.price / best.limits.memory ? p : best;
+    }).id;
 }
 
 const Spec = ({ icon: Icon, children }: { icon: ComponentType<{ className?: string }>; children: ReactNode }) => (
@@ -199,7 +207,7 @@ export default () => {
 
     const current = categoryId ? products[categoryId] : undefined;
     const category = categories?.find(c => String(c.id) === categoryId);
-    const best = useMemo(() => (current ? bestValue(current) : null), [current]);
+    const best = useMemo(() => (current ? bestValue(current, category?.name ?? '') : null), [current, category?.name]);
     const maxSavings = current ? Math.max(0, ...current.map(yearlySavings)) : 0;
     const anyYearly = current?.some(offersYearly) ?? false;
 

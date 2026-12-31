@@ -74,7 +74,7 @@ function LoginContainer() {
         passkeyLogin()
             .then(response => {
                 // @ts-expect-error this is valid
-                window.location = from || response.intended || '/';
+                window.location = from || response.intended || '/dashboard';
             })
             .catch(error => {
                 setPasskeyPending(false);
@@ -107,7 +107,7 @@ function LoginContainer() {
             .then(response => {
                 if (response.complete) {
                     // @ts-expect-error this is valid
-                    window.location = from || response.intended || '/';
+                    window.location = from || response.intended || '/dashboard';
                     return;
                 }
 

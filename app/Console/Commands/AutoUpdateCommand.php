@@ -44,7 +44,7 @@ class AutoUpdateCommand extends Command
         $group = $this->option('group') ?? 'www-data';
 
         ini_set('output_buffering', '0');
-        $bar = $this->output->createProgressBar(9);
+        $bar = $this->output->createProgressBar(10);
         $bar->start();
 
         $this->withProgress($bar, function () {
@@ -122,6 +122,11 @@ class AutoUpdateCommand extends Command
             $process->run(function ($type, $buffer) {
                 $this->{$type === Process::ERR ? 'error' : 'line'}($buffer);
             });
+        });
+
+        $this->withProgress($bar, function () use ($runArtisan) {
+            $this->line('$upgrader> php artisan rensth:notify-update');
+            $runArtisan(['rensth:notify-update']);
         });
 
         $this->withProgress($bar, function () use ($runArtisan) {

@@ -22,7 +22,7 @@ class ResetPasswordController extends Controller
     /**
      * The URL to redirect users to after password reset.
      */
-    public string $redirectTo = '/';
+    public string $redirectTo = '/dashboard';
 
     protected bool $hasTwoFactor = false;
 

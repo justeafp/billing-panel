@@ -88,10 +88,14 @@ function DashboardRouter() {
                     )}
                 </div>
                 <Sidebar.Wrapper>
-                    <NavLink to={'/'} end className={'mb-2'}>
+                    <NavLink to={'/dashboard'} end className={'mb-2'}>
                         <ComputerDesktopIcon />
                         <span>{t('Dashboard')}</span>
                     </NavLink>
+                    <a href={'/'} className={'mb-2'}>
+                        <ArrowTopRightOnSquareIcon />
+                        <span>Landing Page</span>
+                    </a>
                     {routes.account
                         .filter(route => route.name && (!route.condition || route.condition(flags)))
                         .map(route => (
@@ -167,6 +171,14 @@ function DashboardRouter() {
                         >
                             <Route
                                 path=""
+                                element={
+                                    <PageTransition>
+                                        <DashboardContainer />
+                                    </PageTransition>
+                                }
+                            />
+                            <Route
+                                path="/dashboard"
                                 element={
                                     <PageTransition>
                                         <DashboardContainer />

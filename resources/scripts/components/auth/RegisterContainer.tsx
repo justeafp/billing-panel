@@ -55,7 +55,7 @@ function RegisterContainer() {
             .then(() => {
                 login({ ...values, recaptchaData: token.current }).then(() => {
                     // @ts-expect-error this is valid
-                    window.location = '/';
+                    window.location = '/dashboard';
                 });
             })
             .catch(error => {

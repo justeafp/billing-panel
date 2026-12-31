@@ -202,6 +202,9 @@ Route::prefix('/')->middleware([SuspendedAccount::class])->group(function () {
             Route::delete('/{backup}', [Client\Servers\BackupController::class, 'delete']);
         });
 
+        Route::get('/domain', [Client\Servers\DomainController::class, 'show']);
+        Route::get('/domain/check', [Client\Servers\DomainController::class, 'check']);
+
         Route::group(['prefix' => '/startup'], function () {
             Route::get('/', [Client\Servers\StartupController::class, 'index']);
             Route::put('/variable', [Client\Servers\StartupController::class, 'update']);

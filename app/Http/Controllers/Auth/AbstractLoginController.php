@@ -44,7 +44,7 @@ abstract class AbstractLoginController extends ApplicationApiController
     /**
      * Where to redirect users after login / registration.
      */
-    protected string $redirectTo = '/';
+    protected string $redirectTo = '/dashboard';
 
     /**
      * LoginController constructor.

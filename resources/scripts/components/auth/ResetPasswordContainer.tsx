@@ -35,7 +35,7 @@ function ResetPasswordContainer() {
         performPasswordReset(email, { token: params.token ?? '', password, passwordConfirmation })
             .then(() => {
                 // @ts-expect-error this is valid
-                window.location = '/';
+                window.location = '/dashboard';
             })
             .catch(error => {
                 console.error(error);

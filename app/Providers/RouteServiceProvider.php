@@ -35,6 +35,9 @@ class RouteServiceProvider extends ServiceProvider
         Route::model('database', Database::class);
 
         $this->routes(function () {
+            // Internal session probe for nginx auth_request (landing vs dashboard at "/").
+            Route::middleware('web')->get('/_rensth/auth', \Everest\Http\Controllers\Base\AuthCheckController::class);
+
             Route::middleware('web')->group(function () {
                 Route::middleware(['auth.session', RequireTwoFactorAuthentication::class])
                     ->group(base_path('routes/base.php'));

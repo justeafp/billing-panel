@@ -100,6 +100,9 @@ class AdminRole extends Model
     public const WEBHOOKS_READ = 'webhooks.read';
     public const WEBHOOKS_UPDATE = 'webhooks.update';
 
+    public const DDOS_READ = 'ddos.read';
+    public const DDOS_UPDATE = 'ddos.update';
+
     public const ALERTS_READ = 'alerts.read';
     public const ALERTS_UPDATE = 'alerts.update';
 
@@ -243,6 +246,13 @@ class AdminRole extends Model
             'keys' => [
                 'read' => 'View all available webhooks.',
                 'update' => 'Control the webhook settings.',
+            ],
+        ],
+        'ddos' => [
+            'description' => 'Permissions to manage the DDoS monitoring menu.',
+            'keys' => [
+                'read' => 'View the DDoS monitor menu.',
+                'update' => 'Record attacks and send DDoS webhook notifications.',
             ],
         ],
         'alerts' => [

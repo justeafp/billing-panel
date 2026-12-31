@@ -9,6 +9,7 @@ import ServerPresetViewContainer from '@/components/admin/management/servers/pre
 const OverviewContainer = lazy(() => import('@/components/admin/general/overview/OverviewContainer'));
 const ActivityLogsContainer = lazy(() => import('@/components/admin/general/activity/ActivityLogsContainer'));
 const UpdatesContainer = lazy(() => import('@/components/admin/general/updates/UpdatesContainer'));
+const DdosContainer = lazy(() => import('@/components/admin/general/ddos/DdosContainer'));
 const SettingsRouter = lazy(() => import('@/components/admin/general/settings/SettingsRouter'));
 const ApplicationApiRouter = lazy(() => import('@/components/admin/general/api/ApplicationApiRouter'));
 
@@ -64,6 +65,12 @@ const admin: AdminRouteDefinition[] = [
         icon: Icon.MegaphoneIcon,
         category: 'general',
         permission: 'overview.read',
+    }),
+    route('ddos', DdosContainer, {
+        name: 'DDoS',
+        icon: Icon.ShieldCheckIcon,
+        category: 'general',
+        permission: 'ddos.read',
     }),
     route('settings/*', SettingsRouter, {
         name: 'Settings',

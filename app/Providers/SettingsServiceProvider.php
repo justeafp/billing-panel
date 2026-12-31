@@ -77,6 +77,10 @@ class SettingsServiceProvider extends ServiceProvider
         'modules:webhooks:enabled',
         'modules:webhooks:url',
 
+        // DDoS monitor module settings
+        'modules:ddos:webhook_enabled',
+        'modules:ddos:webhook_url',
+
         // Resource guard module settings
         'modules:guard:enabled',
         'modules:guard:threshold',

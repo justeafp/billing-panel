@@ -12,6 +12,7 @@ const currencyDictionary: Record<string, Currency> = {
     EUR: { symbol: '€', name: 'Euro' },
     GBP: { symbol: '£', name: 'British Pound' },
     HKD: { symbol: 'HK$', name: 'Hong Kong Dollar' },
+    IDR: { symbol: 'Rp', name: 'Indonesian Rupiah' },
     INR: { symbol: '₹', name: 'Indian Rupee' },
     JPY: { symbol: '¥', name: 'Japanese Yen' },
     KRW: { symbol: '₩', name: 'South Korean Won' },

@@ -21,6 +21,7 @@ const id: Record<string, string> = {
     Backups: 'Cadangan',
     Network: 'Jaringan',
     Startup: 'Startup',
+    Domain: 'Domain',
     Activity: 'Aktivitas',
     Overview: 'Ringkasan',
     Servers: 'Server',
@@ -268,7 +269,8 @@ const id: Record<string, string> = {
 
     // Store
     'Store': 'Toko',
-    'Best value': 'Paling hemat',
+    'Best value': 'Rekomendasi',
+    'Recommended for game servers': 'Direkomendasikan untuk game server',
     'One per account': 'Satu per akun',
     'year': 'tahun',
     'month': 'bulan',

@@ -198,7 +198,7 @@ export default () => {
         const orderVariables = Array.from(vars, ([key, value]) => ({ key, value }));
 
         processFreeCheckoutSession(product.id, selectedNode, orderVariables, undefined, resolvedEggId)
-            .then(() => navigate('/'))
+            .then(() => navigate('/dashboard'))
             .catch(error => {
                 clearAndAddHttpError({ key: FLASH_KEY, error });
                 setCreatingFree(false);

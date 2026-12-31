@@ -163,7 +163,7 @@ const Suspended = ({
                     css={tw`w-full sm:w-3/4 md:w-1/2 p-12 md:p-20 rounded-2xl shadow-xl ring-1 ring-white/5 text-left relative`}
                 >
                     <div css={tw`absolute left-0 top-0 ml-4 mt-4`}>
-                        <ActionButton onClick={() => navigate('/')}>
+                        <ActionButton onClick={() => navigate('/dashboard')}>
                             <ArrowLeftIcon className={'w-4 h-4'} />
                         </ActionButton>
                     </div>
