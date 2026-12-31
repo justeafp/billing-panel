@@ -4,6 +4,14 @@ Panduan lengkap untuk memasang panel **Rensth** (Laravel + React) beserta **land
 
 > Cari perintah tertentu? Lihat [Daftar isi](#daftar-isi) atau bagian [Troubleshooting](#troubleshooting).
 
+> **Mau cepat?** Ada installer otomatis (bergaya pterodactyl-installer) yang melakukan semua langkah di bawah ini. Jalankan sebagai root:
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh)
+```
+
+> Pilih menu: install panel, install Wings, install panel + Wings di mesin yang sama, atau uninstall. Installer tersedia di folder `installer/` dan `install.sh`; contoh mode unattended ada di [README.md](README.md#-instalasi-cepat-auto-installer). Panduan manual di bawah tetap berlaku jika ingin mengatur semuanya sendiri.
+
 ---
 
 ## Daftar isi
@@ -651,3 +659,8 @@ Bisa dijadikan systemd service `rensth-queue.service`.
 | `/etc/pterodactyl/config.yml` | Konfigurasi Wings |
 | `/etc/systemd/system/wings.service` | Service Wings |
 | `/etc/systemd/system/rensth-landing.service` | Service landing Rust |
+| `install.sh` | Auto installer (menu interaktif, gaya pterodactyl-installer) |
+| `installer/lib/lib.sh` | Library helper installer (deteksi OS, validasi, database, template, dll) |
+| `installer/ui/*.sh` | Pertanyaan interaktif untuk panel, Wings, dan uninstall |
+| `installer/installers/*.sh` | Proses instalasi panel, Wings, dan uninstall |
+| `installer/configs/*` | Template Nginx, `rensth-landing.service`, `rensth-queue.service`, `wings.service` |

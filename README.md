@@ -20,6 +20,59 @@ Rensth is the hosting panel behind [rensth.ai.id](https://rensth.ai.id). It mana
 
 Customers pick a plan, choose a location, pay, and their server is deployed automatically. Admins manage users, nodes, products and branding from one admin area.
 
+## ⚡ Instalasi Cepat (Auto Installer)
+
+Cara paling gampang untuk memasang Rensth di server baru (fresh install): jalankan installer interaktif sebagai root di **Debian 12/13** atau **Ubuntu 22.04/24.04**.
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh)
+```
+
+Menu yang tersedia:
+
+| Pilihan | Aksi | Fungsi |
+|---|---|---|
+| `0` | `panel` | Install panel Rensth saja (termasuk landing page Rust) |
+| `1` | `wings` | Install Wings (daemon node) saja |
+| `2` | `both` | Install panel + Wings di mesin yang sama |
+| `3` | `uninstall` | Uninstall panel, Wings, atau keduanya |
+
+Bisa juga langsung memilih aksi tanpa menu:
+
+```bash
+bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh) panel
+bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh) wings
+bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh) uninstall
+```
+
+Yang dilakukan installer **panel**:
+
+- Install dependency: PHP 8.4 (repo Sury/ondrej), MariaDB, Redis, Nginx, Composer, Node.js 22 + pnpm, dan Rust (untuk landing page).
+- Clone repository ke `/var/www/rensth`, membuat database + user, menulis `.env`, generate `APP_KEY`, lalu menjalankan migrasi & seeder.
+- Membuat akun admin awal (email, username, password ditanyakan).
+- Build frontend React/Vite ke `public/build` (±3–4 menit).
+- Build landing page Rust (`rensth-landing`) dan memasang service `rensth-landing.service` di `127.0.0.1:3100`.
+- Konfigurasi Nginx (`/` → landing, `/dashboard` → panel, `/ddos` → rekap DDoS), cron scheduler, dan queue worker `rensth-queue.service`.
+- Opsional: UFW (port 22, 80, 443) dan HTTPS otomatis dengan Let's Encrypt jika memakai domain.
+
+Yang dilakukan installer **Wings**:
+
+- Install Docker dan binary Wings terbaru ke `/usr/local/bin/wings`.
+- Memasang `wings.service`.
+- Opsional: konfigurasi otomatis lewat `wings configure` memakai Application API key panel, atau salin YAML dari **Admin → Nodes → Configuration** ke `/etc/pterodactyl/config.yml`.
+
+Mode tanpa tanya-tanya (unattended) untuk otomasi:
+
+```bash
+sudo RENSTH_UNATTENDED=true \
+  FQDN=panel.example.com \
+  MYSQL_DB=rensth MYSQL_USER=rensth MYSQL_PASSWORD=rahasia-panjang \
+  email=admin@example.com user_email=admin@example.com user_username=admin user_password=rahasia-admin \
+  bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh) panel
+```
+
+Log installer tersimpan di `/var/log/rensth-installer.log`. Panduan manual langkah demi langkah (tanpa installer), Web Hosting, DDoS Monitor, dan troubleshooting ada di [INSTALL.md](INSTALL.md).
+
 ## ✨ Highlights
 
 | | |
@@ -40,11 +93,10 @@ Customers pick a plan, choose a location, pay, and their server is deployed auto
 
 - **Panel** - Laravel (PHP 8.4), MariaDB, Redis, built with Vite.
 - **Daemon** - [Wings](https://github.com/pterodactyl/wings) with Docker for game servers and bots.
+- **Landing page** - Rust + axum (`landing/`), reads data from the panel database.
 - **Frontend** - React, TypeScript, Tailwind CSS.
 
 ## 🚀 Running the panel
-
-The production installation is managed by Rensth on its own infrastructure.
 
 Panduan instalasi lengkap (panel, landing page Rust, Wings, Nginx, Web Hosting, DDoS Monitor): lihat [INSTALL.md](INSTALL.md).
 

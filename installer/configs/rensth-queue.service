@@ -1,0 +1,18 @@
+[Unit]
+Description=Rensth Queue Worker
+After=network.target redis-server.service mariadb.service
+
+[Service]
+User=www-data
+Group=www-data
+Restart=always
+RestartSec=3
+WorkingDirectory={{web_root}}
+ExecStart={{php_bin}} {{web_root}}/artisan queue:work --queue=high,standard,low --sleep=3 --tries=3
+StartLimitInterval=180
+StartLimitBurst=30
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

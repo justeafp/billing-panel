@@ -1,0 +1,27 @@
+[Unit]
+Description=Rensth Landing Page (Rust/axum)
+After=network.target mariadb.service
+
+[Service]
+User=www-data
+Group=www-data
+ExecStart={{landing_bin}}
+Environment=LANDING_ADDR={{landing_addr}}
+Environment=LANDING_DB_HOST={{db_host}}
+Environment=LANDING_DB_PORT={{db_port}}
+Environment=LANDING_DB_NAME={{db_name}}
+Environment=LANDING_DB_USER={{db_user}}
+Environment=LANDING_DB_PASS={{db_pass}}
+Environment=LANDING_CHANGELOG={{changelog}}
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=128M
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
