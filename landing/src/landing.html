@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rensth — Hosting Game Server Cepat, Modern &amp; Terjangkau</title>
+<meta name="description" content="Rensth menyediakan hosting game server dan bot dengan deploy otomatis, panel modern, bayar QRIS & Rcoin, billing per jam, backup, dan dukungan Bahasa Indonesia.">
+<meta name="theme-color" content="#dc2626">
+<meta property="og:title" content="Rensth — Hosting Game Server Cepat & Modern">
+<meta property="og:description" content="Deploy server game dalam hitungan detik. Bayar pakai QRIS atau Rcoin, billing per jam, panel lengkap.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicons/logo.svg">
+<link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+<style>
+:root{
+  --bg:#07070a; --bg-2:#0c0c11; --panel:#111117; --panel-2:#16161e; --line:rgba(255,255,255,.08);
+  --text:#f5f5f7; --muted:#a1a1b0; --primary:#dc2626; --primary-2:#ef4444; --primary-3:#fca5a5;
+  --glow:rgba(220,38,38,.35); --radius:16px;
+  --font:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-display:Sora,Inter,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:80px}
+body{margin:0; background:var(--bg) radial-gradient(900px 480px at 72% -120px, rgba(127,29,29,.32), transparent 70%) no-repeat; color:var(--text); line-height:1.65; font-family:var(--font); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+a{color:inherit; text-decoration:none}
+button{font-family:inherit}
+h1,h2,h3,h4{font-family:var(--font-display); letter-spacing:-.025em; line-height:1.12; margin:0; font-weight:700}
+p{margin:0}
+img,svg{max-width:100%}
+::selection{background:rgba(220,38,38,.45)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+.muted{color:var(--muted)}
+
+/* scroll progress */
+#progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:100; background:linear-gradient(90deg,var(--primary),#fb7185); box-shadow:0 0 18px var(--glow)}
+
+/* reveal animation */
+[data-reveal]{opacity:0; transform:translateY(14px); transition:opacity .45s ease-out, transform .45s ease-out; transition-delay:var(--d,0ms)}
+[data-reveal].in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1; transform:none; transition:none}
+  *{animation-duration:.01ms !important; animation-iteration-count:1 !important}
+}
+
+/* background effects removed for performance */
+
+/* top nav */
+#topbar{position:fixed; top:0; left:0; right:0; z-index:50; transition:.25s}
+#topbar.scrolled{background:rgba(7,7,10,.97); border-bottom:1px solid var(--line)}
+#topbar .wrap{display:flex; align-items:center; gap:26px; height:72px}
+.brand{font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:-.02em; display:flex; align-items:center; gap:4px}
+.brand i{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 12px var(--primary); animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.nav-links{display:flex; gap:4px; margin-left:8px; font-size:14px; color:var(--muted)}
+.nav-links a{padding:8px 12px; border-radius:8px; transition:.2s}
+.nav-links a:hover{color:var(--text); background:rgba(255,255,255,.05)}
+.nav-cta{margin-left:auto; display:flex; gap:10px; align-items:center}
+.nav-toggle{display:none; width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); cursor:pointer; align-items:center; justify-content:center}
+.nav-toggle span{display:block; width:18px; height:2px; background:currentColor; position:relative; transition:.2s}
+.nav-toggle span::before,.nav-toggle span::after{content:""; position:absolute; left:0; width:18px; height:2px; background:currentColor; transition:.2s}
+.nav-toggle span::before{top:-6px}.nav-toggle span::after{top:6px}
+.mobile-menu{display:none; background:#07070a; border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block; padding:14px 24px; border-top:1px solid var(--line); font-size:15px}
+.mobile-menu .mm-cta{display:flex; gap:10px; padding:16px 24px}
+.mobile-menu .mm-cta .btn{flex:1}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:11px;
+  font-weight:600; font-size:14px; background:var(--primary); color:#fff; border:1px solid transparent; cursor:pointer;
+  transition:transform .18s, background .18s, box-shadow .18s; white-space:nowrap}
+.btn:hover{background:var(--primary-2)}
+.btn.ghost{background:rgba(255,255,255,.03); border-color:var(--line); color:var(--text)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.25); background:rgba(255,255,255,.07); box-shadow:none}
+.btn.lg{padding:14px 26px; font-size:15px; border-radius:13px}
+.btn.sm{padding:8px 14px; font-size:13px}
+
+/* hero */
+.hero{position:relative; padding:150px 0 60px; overflow:hidden}
+.hero .wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--primary-3); border:1px solid rgba(220,38,38,.35); background:rgba(220,38,38,.1);
+  padding:7px 13px; border-radius:999px}
+.eyebrow b{width:6px; height:6px; border-radius:50%; background:var(--primary-2); box-shadow:0 0 10px var(--primary-2); animation:blink 1.8s infinite}
+.hero h1{font-size:clamp(36px,5.2vw,62px); margin:22px 0 18px; letter-spacing:-.03em}
+.grad{background:linear-gradient(100deg,#ef4444,#fca5a5); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero .lead{font-size:17px; color:var(--muted); max-width:560px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+.trust{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:28px; font-size:13px; color:var(--muted)}
+.trust span::before{content:"✓"; color:var(--primary-2); margin-right:7px; font-weight:700}
+
+/* hero mock panel */
+.mock{position:relative; border-radius:18px; border:1px solid var(--line); background:linear-gradient(180deg,#13131a,#0b0b10);
+  overflow:hidden}
+.mock-bar{display:flex; align-items:center; gap:7px; padding:12px 14px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.02)}
+.mock-bar i{width:10px; height:10px; border-radius:50%; background:#3f3f46}
+.mock-bar i:nth-child(1){background:#ef4444}.mock-bar i:nth-child(2){background:#f59e0b}.mock-bar i:nth-child(3){background:#22c55e}
+.mock-bar span{margin-left:8px; font-size:11px; color:var(--muted); font-family:ui-monospace,monospace}
+.mock-body{padding:18px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; line-height:1.9; min-height:280px}
+.mock-status{display:flex; align-items:center; gap:8px; margin-bottom:12px; font-family:var(--font); font-size:12px; color:var(--muted)}
+.mock-status b{color:#22c55e; display:inline-flex; align-items:center; gap:6px; font-weight:600}
+.mock-status b::before{content:""; width:7px; height:7px; border-radius:50%; background:#22c55e; box-shadow:0 0 10px #22c55e}
+.cline{white-space:pre-wrap; color:#c4c4cf}
+.cline .g{color:#4ade80}.cline .r{color:#f87171}.cline .y{color:#fbbf24}.cline .b{color:#93c5fd}.cline .m{color:var(--muted)}
+.cursor{display:inline-block; width:7px; height:14px; background:var(--primary-3); vertical-align:-2px; animation:blink 1s steps(1) infinite; margin-left:2px}
+.mock-float{position:absolute; right:-14px; bottom:22px; background:#15151d; border:1px solid var(--line); border-radius:12px;
+  padding:10px 14px; font-size:12px; display:flex; align-items:center; gap:10px; background:#15151d}
+.mock-float b{font-size:14px; color:#4ade80}
+.mock-float .muted{font-size:11px}
+
+/* marquee */
+.marquee{position:relative; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(255,255,255,.015); overflow:hidden; padding:16px 0}
+.marquee::before,.marquee::after{content:""; position:absolute; top:0; bottom:0; width:120px; z-index:2; pointer-events:none}
+.marquee::before{left:0; background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee::after{right:0; background:linear-gradient(270deg,var(--bg),transparent)}
+.mq-track{display:flex; gap:18px; width:max-content; animation:marquee 38s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-item{display:inline-flex; align-items:center; gap:9px; font-size:13.5px; color:var(--muted); padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.02); white-space:nowrap}
+.mq-item i{width:6px; height:6px; border-radius:50%; background:var(--primary); box-shadow:0 0 8px var(--primary)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* stats strip */
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:0}
+.stat{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; overflow:hidden}
+.stat::after{display:none}
+.stat b{display:block; font-family:var(--font-display); font-size:30px; letter-spacing:-.03em; line-height:1.1}
+.stat b em{font-style:normal; color:var(--primary-2)}
+.stat span{font-size:13px; color:var(--muted)}
+
+/* sections */
+section{position:relative; padding:84px 0; content-visibility:auto; contain-intrinsic-size:auto 720px}
+.hero{content-visibility:visible; contain-intrinsic-size:auto}
+.sec-head{max-width:680px; margin-bottom:38px}
+.sec-head.center{margin-left:auto; margin-right:auto; text-align:center}
+.kicker{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--primary-2); margin-bottom:12px}
+.sec-head h2{font-size:clamp(26px,3.4vw,40px); margin-bottom:12px}
+.sec-head p{color:var(--muted); font-size:15.5px}
+
+/* bento features */
+.bento{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.card{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; transition:border-color .2s}
+.card:hover{border-color:rgba(220,38,38,.4)}
+.card .ico{display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px;
+  background:rgba(220,38,38,.13); border:1px solid rgba(220,38,38,.25); color:var(--primary-3); font-size:19px; margin-bottom:16px}
+.card h3{font-size:17px; margin-bottom:8px}
+.card p{font-size:14px; color:var(--muted)}
+.bento .wide{grid-column:span 2}
+.bento .feature-list{display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; margin-top:14px; padding:0; list-style:none; font-size:13.5px; color:var(--muted)}
+.bento .feature-list li::before{content:"✓"; color:var(--primary-2); font-weight:700; margin-right:7px}
+.bento-cta{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  background:linear-gradient(135deg, rgba(220,38,38,.16), rgba(220,38,38,.03)); border-color:rgba(220,38,38,.3)}
+
+/* game section */
+.game-tools{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:22px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{font-size:13px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.03); border:1px solid var(--line); color:var(--muted); cursor:pointer; transition:.2s}
+.chip:hover{color:var(--text); border-color:rgba(255,255,255,.22)}
+.chip.active{background:rgba(220,38,38,.16); border-color:rgba(220,38,38,.45); color:#fecaca}
+.search{position:relative; flex:0 1 280px}
+.search input{width:100%; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:11px; padding:10px 14px 10px 38px; color:var(--text); font-size:14px; outline:none; transition:.2s}
+.search input:focus{border-color:rgba(220,38,38,.55); box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+.search::before{content:"⌕"; position:absolute; left:13px; top:50%; transform:translateY(-52%); color:var(--muted); font-size:17px}
+.games-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.game-card{display:flex; flex-direction:column; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; transition:border-color .2s}
+.game-card:hover{border-color:rgba(220,38,38,.4)}
+.game-card.hide{display:none}
+.game-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.game-ico{display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:12px; flex-shrink:0;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); padding:6px}
+.game-ico img{width:100%; height:100%; object-fit:contain; display:block}
+.game-nest{font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 10px; background:rgba(255,255,255,.02)}
+.game-card h3{font-size:17px}
+.game-card p{font-size:13.5px; color:var(--muted); flex:1}
+.game-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:4px}
+.link-btn{background:none; border:0; color:var(--primary-3); font-size:13.5px; font-weight:600; cursor:pointer; padding:0; display:inline-flex; align-items:center; gap:6px; transition:.2s}
+.link-btn span{transition:transform .2s; display:inline-block}
+.link-btn:hover span{transform:translateX(4px)}
+.mini-cta{font-size:12.5px; font-weight:600; padding:7px 13px; border-radius:9px; background:rgba(220,38,38,.14); border:1px solid rgba(220,38,38,.32); color:#fecaca; transition:.2s}
+.mini-cta:hover{background:var(--primary); color:#fff}
+.no-results{grid-column:1/-1; text-align:center; padding:40px 20px; color:var(--muted); border:1px dashed var(--line); border-radius:16px}
+
+/* panel showcase */
+.showcase{display:grid; grid-template-columns:.9fr 1.1fr; gap:42px; align-items:center}
+.showcase .tabs{display:flex; flex-direction:column; gap:10px; margin-top:26px}
+.tab-btn{display:flex; align-items:flex-start; gap:14px; text-align:left; background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:13px; padding:14px 16px; color:var(--muted); cursor:pointer; transition:.2s}
+.tab-btn:hover{border-color:rgba(255,255,255,.2); color:var(--text)}
+.tab-btn.active{border-color:rgba(220,38,38,.5); background:rgba(220,38,38,.09); color:var(--text)}
+.tab-btn .t-ico{font-size:18px; line-height:1.2}
+.tab-btn b{display:block; font-size:14.5px; font-family:var(--font); font-weight:600; margin-bottom:2px}
+.tab-btn span{font-size:13px}
+.panel-window{border-radius:18px; border:1px solid var(--line); background:linear-gradient(180deg,#111117,#0a0a0f); overflow:hidden}
+.pw-bar{display:flex; align-items:center; gap:7px; padding:12px 14px; border-bottom:1px solid var(--line)}
+.pw-bar i{width:10px; height:10px; border-radius:50%; background:#3f3f46}
+.pw-bar i:nth-child(1){background:#ef4444}.pw-bar i:nth-child(2){background:#f59e0b}.pw-bar i:nth-child(3){background:#22c55e}
+.pw-bar span{margin-left:8px; font-size:11.5px; color:var(--muted); font-family:ui-monospace,monospace}
+.pw-body{display:grid; grid-template-columns:168px 1fr; min-height:320px}
+.pw-side{border-right:1px solid var(--line); padding:14px 10px; display:flex; flex-direction:column; gap:4px}
+.pw-side span{padding:8px 10px; border-radius:8px; font-size:12.5px; color:var(--muted)}
+.pw-side span.on{background:rgba(220,38,38,.14); color:#fecaca}
+.pw-main{padding:18px; font-family:ui-monospace,monospace; font-size:12.5px; line-height:1.9}
+.pw-main .row{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed rgba(255,255,255,.07); color:#c4c4cf}
+.pw-main .row:last-child{border-bottom:0}
+.pw-main .row b{color:#fff; font-weight:600}
+.pw-main .ok{color:#4ade80}.pw-main .warn{color:#fbbf24}
+.pw-pane{display:none}
+.pw-pane.on{display:block; animation:fadeup .35s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeup{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+
+/* pricing */
+.plans-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:32px}
+.cycle{display:inline-flex; padding:4px; gap:4px; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:999px}
+.cycle button{border:0; background:transparent; color:var(--muted); font-size:13px; font-weight:600; padding:8px 16px; border-radius:999px; cursor:pointer; transition:.2s}
+.cycle button.active{background:var(--primary); color:#fff; box-shadow:0 6px 18px -8px var(--glow)}
+.plans{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.plan{display:flex; flex-direction:column; gap:12px}
+.plan-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+.plan-badges{display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end}
+.plan.rec{border-color:rgba(220,38,38,.55); box-shadow:0 0 0 1px rgba(220,38,38,.3), 0 18px 44px -28px var(--glow)}
+.rec{font-size:11px; font-weight:700; letter-spacing:.04em; color:#fff; background:var(--primary); border-radius:999px; padding:3px 9px}
+.chart-note{font-size:12.5px; color:var(--muted); margin-top:10px}
+.chart-link{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:13.5px; font-weight:600; color:var(--primary-3)}
+.chart-link:hover{color:#fff}
+.plan-cats{display:flex; flex-wrap:wrap; gap:6px}
+.plan-cat{font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 10px}
+.disc{font-size:12px; font-weight:700; color:#fecaca; background:rgba(220,38,38,.2); border:1px solid rgba(220,38,38,.4); border-radius:999px; padding:3px 9px}
+.plan h3{font-size:19px}
+.plan-desc{font-size:13.5px; color:var(--muted)}
+.price{display:flex; align-items:baseline; gap:6px; font-family:var(--font-display); font-size:26px; font-weight:700; letter-spacing:-.02em}
+.price small{font-size:12.5px; font-weight:500; color:var(--muted); font-family:var(--font)}
+.price-old{min-height:18px; font-size:12.5px; color:var(--muted)}
+.price-old .strike{text-decoration:line-through}
+.specs{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px; font-size:13.5px; color:var(--muted)}
+.specs li{display:flex; justify-content:space-between; gap:10px; padding-bottom:7px; border-bottom:1px dashed rgba(255,255,255,.07)}
+.specs b{color:var(--text)}
+.plan .btn{margin-top:auto; align-self:flex-start}
+.plans-empty{grid-column:1/-1; text-align:center; padding:48px 24px; border:1px dashed var(--line); border-radius:18px; background:rgba(255,255,255,.015)}
+.plans-empty-ico{font-size:34px; margin-bottom:12px}
+.plans-empty h3{font-size:19px; margin-bottom:8px}
+.plans-empty p{color:var(--muted); font-size:14px; max-width:520px; margin:0 auto 18px}
+.plans-empty-cta{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+
+/* steps */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:step}
+.step{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 24px 24px 24px}
+.step::before{counter-increment:step; content:counter(step,decimal-leading-zero); font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:.06em; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:12px; background:rgba(220,38,38,.14); border:1px solid rgba(220,38,38,.32); color:var(--primary-3); margin-bottom:16px}
+.step h3{font-size:17px; margin-bottom:8px}
+.step p{font-size:14px; color:var(--muted)}
+
+/* updates */
+.updates{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.update{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+.update-meta{display:flex; align-items:center; gap:9px; margin-bottom:10px}
+.update-dot{width:7px; height:7px; border-radius:50%; background:var(--primary-2); box-shadow:0 0 10px var(--primary-2)}
+.update time{font-size:12px; color:var(--muted); font-family:ui-monospace,monospace}
+.update h3{font-size:15.5px; line-height:1.35; margin-bottom:12px}
+.update ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px}
+.update li{font-size:13px; color:var(--muted); padding-left:16px; position:relative}
+.update li::before{content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:rgba(220,38,38,.7)}
+
+/* faq */
+.faq{max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:10px}
+details{background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:0; overflow:hidden; transition:border-color .2s}
+details[open]{border-color:rgba(220,38,38,.35)}
+summary{cursor:pointer; font-weight:600; font-size:15px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; padding:17px 20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; color:var(--primary-2); font-weight:700; font-size:19px; line-height:1; transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details .answer{padding:0 20px 18px; font-size:14px; color:var(--muted)}
+
+/* CTA */
+.cta{position:relative; overflow:hidden; background:linear-gradient(135deg, rgba(220,38,38,.2), rgba(220,38,38,.04)); border:1px solid rgba(220,38,38,.3); border-radius:22px; padding:48px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px}
+.cta::before{display:none}
+.cta h2{font-size:clamp(24px,3.2vw,34px); margin-bottom:8px}
+.cta p{color:var(--muted)}
+.cta .hero-cta{margin-top:0}
+
+/* footer */
+footer{border-top:1px solid var(--line); padding:44px 0 34px; color:var(--muted); font-size:13.5px; margin-top:40px}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:28px; margin-bottom:30px}
+.foot-grid h4{font-family:var(--font); font-size:13px; font-weight:600; color:var(--text); margin-bottom:12px; letter-spacing:.02em}
+.foot-grid a{display:block; padding:4px 0; transition:.2s}
+.foot-grid a:hover{color:var(--text)}
+.foot-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:22px; border-top:1px solid var(--line); font-size:12.5px}
+
+/* modal */
+.modal-back{position:fixed; inset:0; z-index:80; background:rgba(3,3,6,.85); display:none; align-items:center; justify-content:center; padding:22px}
+.modal-back.open{display:flex; animation:fadein .2s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.modal{width:100%; max-width:520px; background:#121218; border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:26px; position:relative; max-height:88vh; overflow:auto}
+@keyframes pop{from{opacity:0; transform:translateY(16px) scale(.97)}to{opacity:1; transform:none}}
+.modal-close{position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--muted); font-size:17px; cursor:pointer; transition:.2s}
+.modal-close:hover{color:var(--text); border-color:rgba(255,255,255,.25)}
+.modal .m-nest{display:inline-block; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--primary-3); border:1px solid rgba(220,38,38,.35); background:rgba(220,38,38,.1); border-radius:999px; padding:4px 11px; margin-bottom:12px}
+.modal h3{font-size:22px; margin-bottom:10px}
+.modal .m-desc{font-size:14px; color:var(--muted); margin-bottom:18px}
+.modal .m-sub{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+.modal .m-feats{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+.modal .m-feats span{font-size:12.5px; padding:6px 11px; border-radius:999px; background:rgba(255,255,255,.04); border:1px solid var(--line); color:#d4d4d8}
+.m-prices{display:flex; flex-direction:column; gap:8px; margin-bottom:22px}
+.m-price{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025)}
+.m-price-info b{display:block; font-size:14px; font-family:var(--font)}
+.m-price-info span{font-size:12px; color:var(--muted)}
+.m-price-val{font-family:var(--font-display); font-weight:700; font-size:15px; white-space:nowrap; text-align:right}
+.m-price-val small{display:block; font-size:11px; font-weight:500; color:var(--muted); font-family:var(--font)}
+.m-price-empty{font-size:13px; color:var(--muted); padding:12px 14px; border:1px dashed var(--line); border-radius:12px; margin-bottom:22px}
+.modal .m-actions{display:flex; gap:10px; flex-wrap:wrap}
+
+/* back to top */
+#toTop{position:fixed; right:22px; bottom:22px; z-index:40; width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:#15151c; color:var(--text); cursor:pointer; font-size:17px; opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .2s, transform .2s}
+#toTop.show{opacity:1; pointer-events:auto; transform:none}
+#toTop:hover{border-color:rgba(220,38,38,.55); color:var(--primary-3)}
+
+/* wildcard spotlight */
+#spotlight{padding-top:0; padding-bottom:20px}
+.wild{position:relative; display:grid; grid-template-columns:1fr auto; gap:26px; align-items:center;
+  background:linear-gradient(135deg,#17171f,#0b0b10); border:1px solid var(--line); border-radius:20px; padding:28px 30px; overflow:hidden; min-height:176px}
+.wild::before{content:""; position:absolute; inset:0; background:linear-gradient(120deg, rgba(220,38,38,.12), transparent 42%); pointer-events:none}
+.wild-stage{position:relative; min-height:96px; perspective:700px}
+.wild-body{display:flex; align-items:center; gap:16px; transform-origin:center; transition:transform .42s cubic-bezier(.2,.7,.2,1), opacity .42s ease; will-change:transform,opacity}
+.wild-body.out-l{opacity:0; transform:translateX(-26px) rotateY(-14deg)}
+.wild-body.out-r{opacity:0; transform:translateX(26px) rotateY(14deg)}
+.wild-body.in-l{opacity:0; transform:translateX(26px) rotateY(14deg)}
+.wild-body.in-r{opacity:0; transform:translateX(-26px) rotateY(-14deg)}
+.wild-ico{width:64px; height:64px; border-radius:16px; padding:9px}
+.wild-body h3{font-size:22px; margin:4px 0 4px}
+.wild-body p{font-size:13.5px; color:var(--muted); max-width:560px}
+.wild-side{text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:10px}
+.wild-price{font-family:var(--font-display); font-size:24px; font-weight:700; letter-spacing:-.02em; white-space:nowrap}
+.wild-price small{font-family:var(--font); font-size:12px; font-weight:500; color:var(--muted)}
+.wild-meta{display:flex; align-items:center; gap:10px; margin-top:14px}
+.wild-dots{display:flex; gap:6px}
+.wild-dot{width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.16); border:0; padding:0; cursor:pointer; transition:.25s}
+.wild-dot.on{width:20px; border-radius:99px; background:var(--primary-2)}
+.wild-tag{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+
+/* use cases + payment cards */
+.pay-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.use-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.use-grid .card p{margin-top:0}
+.use-grid .card h3{font-size:15.5px}
+
+/* responsive */
+@media (max-width:1100px){
+  .plans{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr; gap:36px}
+  .mock{max-width:640px}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento .wide{grid-column:span 2}
+  .games-grid,.plans,.updates{grid-template-columns:repeat(2,1fr)}
+  .showcase{grid-template-columns:1fr; gap:28px}
+  .wild{grid-template-columns:1fr}
+  .wild-side{flex-direction:row; align-items:center; justify-content:space-between; text-align:left; width:100%}
+  .use-grid{grid-template-columns:repeat(2,1fr)}
+  .pay-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav-cta .btn.ghost{display:none}
+  .nav-toggle{display:inline-flex}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .hero{padding:120px 0 44px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bento,.games-grid,.plans,.updates,.steps{grid-template-columns:1fr}
+  .bento .wide{grid-column:span 1}
+  .bento .feature-list{grid-template-columns:1fr}
+  .pw-body{grid-template-columns:1fr}
+  .pw-side{flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid var(--line)}
+  .pw-side span{white-space:nowrap}
+  .cta{padding:32px 24px}
+  .search{flex:1 1 100%}
+  .foot-grid{grid-template-columns:1fr}
+  .mock-float{right:8px; bottom:12px}
+  .use-grid,.pay-grid{grid-template-columns:1fr}
+  .wild{padding:22px}
+  .wild-body{flex-direction:column; align-items:flex-start; gap:12px}
+  .wild-price{font-size:20px}
+  .nav-cta .btn.sm{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+
+
+<div id="progress"></div>
+
+<header id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">Rensth<i></i></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#game">Game</a>
+      <a href="#panel">Panel</a>
+      <a href="#harga">Harga</a>
+      <a href="/ddos">DDoS</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ghost sm" href="/auth/login">Masuk</a>
+      <a class="btn sm" href="/auth/login">Mulai Sekarang</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#fitur">Fitur</a>
+    <a href="#game">Game</a>
+    <a href="#panel">Panel</a>
+    <a href="#harga">Harga</a>
+    <a href="#update">Update</a>
+    <a href="/ddos">Grafik DDoS</a>
+    <a href="#faq">FAQ</a>
+    <div class="mm-cta">
+      <a class="btn ghost" href="/auth/login">Masuk</a>
+      <a class="btn" href="/auth/login">Mulai Sekarang</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="beranda">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-reveal><b></b> Game Server Hosting Indonesia</span>
+      <h1 data-reveal style="--d:80ms">Server game kamu, <span class="grad">aktif dalam hitungan detik.</span></h1>
+      <p class="lead" data-reveal style="--d:160ms">Rensth adalah panel hosting modern untuk game server dan bot. Pilih paket, bayar lewat QRIS atau saldo Rcoin, dan server langsung berdiri — tanpa ribet, tanpa nunggu lama.</p>
+      <div class="hero-cta" data-reveal style="--d:240ms">
+        <a class="btn lg" href="/auth/login">Masuk ke Panel →</a>
+        <a class="btn ghost lg" href="#harga">Lihat Paket</a>
+      </div>
+      <div class="trust" data-reveal style="--d:320ms">
+        <span>Deploy otomatis</span>
+        <span>Bayar QRIS &amp; Rcoin</span>
+        <span>Billing per jam</span>
+        <span>Panel real-time</span>
+        <span>Region ID &amp; SG</span>
+      </div>
+    </div>
+    <div class="mock" data-reveal style="--d:200ms" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i><span>console — rensth panel</span></div>
+      <div class="mock-body">
+        <div class="mock-status"><b>Running</b><span>· Minecraft · Paper 1.21</span></div>
+        <div class="cline"><span class="m">[00:00:01]</span> <span class="g">✔</span> Server started in <span class="b">1.84s</span></div>
+        <div class="cline"><span class="m">[00:00:01]</span> <span class="g">✔</span> Preparing level "world"</div>
+        <div class="cline"><span class="m">[00:00:02]</span> Starting minecraft server version <span class="y">1.21</span></div>
+        <div class="cline"><span class="m">[00:00:02]</span> Default game type: SURVIVAL</div>
+        <div class="cline"><span class="m">[00:00:03]</span> <span class="b">Done (1.842s)!</span> For help, type "help"</div>
+        <div class="cline" id="typedLine"><span class="m">[00:00:05]</span> <span class="g">&gt;</span> <span id="typedText"></span><span class="cursor"></span></div>
+      </div>
+      <div class="mock-float"><span>⚡</span><div><b>Deploy instan</b><div class="muted">otomatis setelah bayar</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track">%%MARQUEE%%</div></div>
+
+<section style="padding-top:56px" aria-label="Statistik">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat" data-reveal><b>%%GAME_COUNT%%</b><span>game siap deploy</span></div>
+      <div class="stat" data-reveal style="--d:80ms"><b>%%NEST_COUNT%%</b><span>kategori game</span></div>
+      <div class="stat" data-reveal style="--d:160ms"><b>24<em>/</em>7</b><span>server berjalan</span></div>
+      <div class="stat" data-reveal style="--d:240ms"><b>99.9<em>%</em></b><span>uptime server</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="spotlight" aria-label="Game spotlight">
+  <div class="wrap">
+    <div class="wild" id="wild" data-reveal>
+      <div class="wild-main">
+        <span class="kicker" style="margin-bottom:2px">Spotlight</span>
+        <div class="wild-stage">
+          <div class="wild-body" id="wildBody">
+            <span class="game-ico wild-ico" id="wildIco"><img src="/landing/logos/minecraft.png" alt="" width="46" height="46" id="wildImg"></span>
+            <div>
+              <span class="game-nest" id="wildNest">Minecraft</span>
+              <h3 id="wildName">Paper</h3>
+              <p id="wildDesc">Memuat game…</p>
+            </div>
+          </div>
+        </div>
+        <div class="wild-meta">
+          <button type="button" class="btn sm" id="wildOpen">Lihat detail →</button>
+          <div class="wild-dots" id="wildDots" role="tablist" aria-label="Pilih game spotlight"></div>
+          <span class="wild-tag" id="wildTag">auto</span>
+        </div>
+      </div>
+      <div class="wild-side">
+        <div class="wild-price" id="wildPrice">—</div>
+        <span class="muted" style="font-size:12px">harga mulai / bulan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fitur">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">Spesifikasi Server</span>
+      <h2>Hardware kelas enterprise, harga hosting ramah.</h2>
+      <p>Setiap node Rensth ditenagai prosesor flagship, penyimpanan NVMe, memori DDR5, dan proteksi DDoS berlapis.</p>
+    </div>
+    <div class="bento">
+      <article class="card wide" data-reveal>
+        <div class="ico">🚀</div>
+        <h3>AMD Ryzen 9 9900X3D</h3>
+        <p>Prosesor flagship dengan clock tinggi dan 3D V-Cache — single-core super kencang untuk game server yang responsif.</p>
+        <ul class="feature-list">
+          <li>Clock boost hingga 5.6 GHz</li>
+          <li>3D V-Cache untuk performa game</li>
+          <li>Ideal untuk Minecraft, CS2, Rust</li>
+          <li>Latensi stabil saat ramai pemain</li>
+        </ul>
+      </article>
+      <article class="card" data-reveal style="--d:80ms">
+        <div class="ico">⚙️</div>
+        <h3>AMD EPYC 7723</h3>
+        <p>Prosesor server-grade dengan banyak core untuk komunitas besar, host bot, dan beban kerja tinggi.</p>
+      </article>
+      <article class="card" data-reveal style="--d:120ms">
+        <div class="ico">🛡️</div>
+        <h3>Anti-DDoS Path.net &amp; GCore</h3>
+        <p>Proteksi serangan DDoS berlapis di jaringan, menjaga server tetap online dan ping stabil.</p>
+      </article>
+      <article class="card" data-reveal style="--d:160ms">
+        <div class="ico">💾</div>
+        <h3>NVMe SSD &amp; DDR5</h3>
+        <p>Penyimpanan NVMe PCIe dan memori DDR5 — load world, chunk, dan plugin terasa instan.</p>
+      </article>
+      <article class="card" data-reveal style="--d:200ms">
+        <div class="ico">🌐</div>
+        <h3>Uplink 1–10 Gbps</h3>
+        <p>Jaringan kecepatan tinggi untuk pemain Indonesia dan Asia Tenggara, ping tetap rendah.</p>
+      </article>
+      <article class="card" data-reveal style="--d:240ms">
+        <div class="ico">📈</div>
+        <h3>99.9% Uptime</h3>
+        <p>Node dimonitor 24/7 dengan Resource Guard yang restart otomatis saat beban berlebih.</p>
+      </article>
+      <article class="card" data-reveal style="--d:280ms">
+        <div class="ico">📍</div>
+        <h3>Region Indonesia &amp; Singapura</h3>
+        <p>Tersedia region Indonesia (Jakarta) dan Singapura (SGP) — pilih lokasi paling dekat dengan pemainmu untuk ping minimal.</p>
+      </article>
+      <article class="card bento-cta wide" data-reveal style="--d:320ms">
+        <div>
+          <h3>Siap mulai? Cuma butuh akun.</h3>
+          <p>Masuk ke panel, pilih game, dan lihat paket yang tersedia sekarang juga.</p>
+        </div>
+        <a class="btn" href="/auth/login">Masuk ke Panel →</a>
+      </article>
+    </div>
+  </section>
+
+<section id="game">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">Game Hosting</span>
+      <h2>Game yang bisa kamu deploy.</h2>
+      <p>Pilih game, pilih versi, sisanya panel yang urus. Klik detail untuk melihat info lengkap tiap game.</p>
+    </div>
+    <div class="game-tools" data-reveal>
+      <div class="chips" id="gameChips">%%CHIPS%%</div>
+      <div class="search"><input type="search" id="gameSearch" placeholder="Cari game…" aria-label="Cari game"></div>
+    </div>
+    <div class="games-grid" id="gameGrid">
+      %%GAMES%%
+      <div class="no-results" id="noResults" hidden>Tidak ada game yang cocok dengan pencarianmu. Coba kata lain atau pilih kategori lain.</div>
+    </div>
+  </div>
+</section>
+
+<section id="cocok">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">Cocok Untuk</span>
+      <h2>Dari komunitas kecil sampai event besar.</h2>
+      <p>Semua paket sudah termasuk panel lengkap, backup, dan koneksi region ID/SG.</p>
+    </div>
+    <div class="use-grid">
+      <article class="card" data-reveal><div class="ico">👥</div><h3>Komunitas &amp; clan</h3><p>Squad, guild, atau server publik dengan banyak pemain dan plugin.</p></article>
+      <article class="card" data-reveal style="--d:70ms"><div class="ico">🏆</div><h3>Event &amp; turnamen</h3><p>Buat server dadakan untuk mabar atau turnamen, bayar per jam lewat Rcoin.</p></article>
+      <article class="card" data-reveal style="--d:140ms"><div class="ico">🧪</div><h3>Belajar plugin &amp; mod</h3><p>Uji plugin, mod, atau konfigurasi server tanpa mengganggu server utama.</p></article>
+      <article class="card" data-reveal style="--d:210ms"><div class="ico">🤖</div><h3>Bot &amp; automasi</h3><p>Host bot Discord, bot game, atau worker kecil dengan panel yang sama.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap">
+    <div class="showcase">
+      <div>
+        <div class="sec-head" style="margin-bottom:0" data-reveal>
+          <span class="kicker">Panel Control</span>
+          <h2>Panel yang powerful, tampilan yang bersih.</h2>
+          <p>Kelola server kamu dengan mudah lewat tools intuitif dan monitoring real-time.</p>
+        </div>
+        <div class="tabs" id="panelTabs" data-reveal style="--d:100ms">
+          <button type="button" class="tab-btn active" data-tab="console"><span class="t-ico">🖥️</span><div><b>Konsol real-time</b><span>Lihat log server live dan kirim perintah langsung.</span></div></button>
+          <button type="button" class="tab-btn" data-tab="files"><span class="t-ico">📁</span><div><b>File manager</b><span>Upload, edit, ekstrak, dan atur file tanpa SFTP.</span></div></button>
+          <button type="button" class="tab-btn" data-tab="backup"><span class="t-ico">🗄️</span><div><b>Backup &amp; jadwal</b><span>Buat backup dan jadwalkan tugas otomatis.</span></div></button>
+          <button type="button" class="tab-btn" data-tab="database"><span class="t-ico">🧩</span><div><b>Database &amp; variabel</b><span>Kelola database MySQL dan startup variable.</span></div></button>
+        </div>
+      </div>
+      <div class="panel-window" data-reveal style="--d:180ms">
+        <div class="pw-bar"><i></i><i></i><i></i><span>panel.rensth — server/mc-paper</span></div>
+        <div class="pw-body">
+          <div class="pw-side">
+            <span class="on">Konsol</span><span>File</span><span>Backup</span><span>Database</span><span>Jadwal</span><span>Pengaturan</span>
+          </div>
+          <div class="pw-main">
+            <div class="pw-pane on" data-pane="console">
+              <div class="row"><span>Status</span><b class="ok">● Running</b></div>
+              <div class="row"><span>CPU</span><b>12% / 100%</b></div>
+              <div class="row"><span>RAM</span><b>512 MiB / 2 GiB</b></div>
+              <div class="row"><span>Disk</span><b>1.2 GiB / 10 GiB</b></div>
+              <div class="row"><span>Uptime</span><b>3 hari 4 jam</b></div>
+              <div class="row"><span>Perintah terakhir</span><b class="ok">say Halo semua!</b></div>
+            </div>
+            <div class="pw-pane" data-pane="files">
+              <div class="row"><span>📄 server.properties</span><b>2.1 KB</b></div>
+              <div class="row"><span>📁 plugins/</span><b>8 item</b></div>
+              <div class="row"><span>📁 world/</span><b>142 MB</b></div>
+              <div class="row"><span>📄 eula.txt</span><b class="ok">eula=true</b></div>
+              <div class="row"><span>Aksi</span><b>Edit · Upload · Ekstrak</b></div>
+            </div>
+            <div class="pw-pane" data-pane="backup">
+              <div class="row"><span>Backup #1</span><b class="ok">Selesai · 142 MB</b></div>
+              <div class="row"><span>Backup #2</span><b class="ok">Selesai · 140 MB</b></div>
+              <div class="row"><span>Jadwal</span><b>Setiap hari 04.00</b></div>
+              <div class="row"><span>Retensi</span><b>5 snapshot</b></div>
+              <div class="row"><span>Terakhir</span><b>2 jam lalu</b></div>
+            </div>
+            <div class="pw-pane" data-pane="database">
+              <div class="row"><span>Database</span><b>server_mc · MySQL</b></div>
+              <div class="row"><span>User</span><b>mc_user</b></div>
+              <div class="row"><span>Host</span><b>% (wildcard)</b></div>
+              <div class="row"><span>Variabel</span><b>JAVA_VERSION · EULA</b></div>
+              <div class="row"><span>Status</span><b class="ok">Terhubung</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bayar" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">Pembayaran</span>
+      <h2>Bayar lokal, tanpa ribet.</h2>
+    </div>
+    <div class="pay-grid">
+      <article class="card" data-reveal><div class="ico">💳</div><h3>QRIS</h3><p>Semua e-wallet dan m-banking Indonesia. Begitu pembayaran terdeteksi, server otomatis dibuat.</p></article>
+      <article class="card" data-reveal style="--d:70ms"><div class="ico">🪙</div><h3>Dompet Rcoin</h3><p>Top up saldo sekali, lalu pakai untuk beli paket, upgrade, perpanjang, atau bayar per jam.</p></article>
+      <article class="card" data-reveal style="--d:140ms"><div class="ico">⏱️</div><h3>Billing per jam</h3><p>Bayar sesuai pemakaian. Harga mulai <b style="color:var(--text)">%%MIN_PRICE%%</b>/bulan — cocok untuk event atau server musiman.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">Harga</span>
+      <h2>Paket hosting.</h2>
+      <p>Harga terbaru langsung dari katalog billing panel. Satu paket berlaku untuk semua kategori game di bawah ini, dan bisa dibayar dengan QRIS atau saldo Rcoin.</p>
+    </div>
+    <div class="plans-head" data-reveal>
+      <span class="muted" style="font-size:13.5px">Harga sudah termasuk diskon produk bila ada.</span>
+      <div class="cycle" id="cycleToggle" role="group" aria-label="Siklus billing">
+        <button type="button" class="active" data-cycle="monthly">Bulanan</button>
+        <button type="button" data-cycle="yearly">Tahunan</button>
+      </div>
+    </div>
+    <div class="plans" id="plansGrid">
+      %%PRODUCTS%%
+    </div>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="kicker">Cara Order</span>
+      <h2>Mulai dalam 3 langkah.</h2>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal><h3>Buat akun</h3><p>Masuk ke panel Rensth dengan akun kamu.</p></div>
+      <div class="step" data-reveal style="--d:100ms"><h3>Pilih paket</h3><p>Tentukan game, versi, node, dan siklus billing yang kamu mau.</p></div>
+      <div class="step" data-reveal style="--d:200ms"><h3>Bayar &amp; main</h3><p>Selesaikan pembayaran QRIS atau pakai saldo Rcoin — server langsung aktif.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="update">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="kicker">Info &amp; Update</span>
+      <h2>Perkembangan panel Rensth.</h2>
+      <p>Fitur baru dan perbaikan yang baru saja rilis.</p>
+    </div>
+    <div class="updates">
+      %%UPDATES%%
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="kicker">FAQ</span>
+      <h2>Pertanyaan umum.</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details open><summary>Metode pembayaran apa saja yang didukung?</summary><div class="answer">Pembayaran memakai QRIS (semua e-wallet dan m-banking di Indonesia) serta dompet Rcoin internal yang bisa di-top up lewat QRIS.</div></details>
+      <details><summary>Apakah server saya langsung aktif setelah bayar?</summary><div class="answer">Ya. Sistem mengecek status pembayaran QRIS secara berkala; begitu lunas, server otomatis dibuat dan siap dipakai.</div></details>
+      <details><summary>Bisa bayar per jam?</summary><div class="answer">Bisa. Saldo Rcoin dipakai untuk menagih server per jam dan memperpanjang masa aktif otomatis selama saldo mencukupi.</div></details>
+      <details><summary>Bagaimana kalau saldo habis?</summary><div class="answer">Server akan disuspend sampai kamu top up lagi. Tidak ada tagihan kejutan di luar saldo.</div></details>
+      <details><summary>Game apa saja yang tersedia?</summary><div class="answer">Saat ini tersedia Minecraft (Paper, Bungeecord, Sponge, Forge, Vanilla), beberapa game Source Engine seperti CS:GO, TF2, Garry's Mod, Insurgency, Ark, server voice Mumble &amp; Teamspeak3, dan Rust. Daftar lengkap tampil di bagian game di atas.</div></details>
+      <details><summary>Apakah bisa upgrade paket?</summary><div class="answer">Bisa. Upgrade resource dan paket dapat dilakukan langsung dari panel billing tanpa perlu membuat server baru.</div></details>
+      <details><summary>Di mana saya melihat riwayat transaksi?</summary><div class="answer">Semua top up, pembelian, perpanjangan, dan potongan per jam tercatat di halaman dompet Rcoin dan tagihan di panel.</div></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta" data-reveal>
+      <div>
+        <h2>Siap buka server game kamu?</h2>
+        <p>Masuk ke panel dan pilih paketmu sekarang.</p>
+      </div>
+      <div class="hero-cta">
+        <a class="btn lg" href="/auth/login">Masuk ke Panel →</a>
+        <a class="btn ghost lg" href="/account/billing/order">Lihat Toko</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:10px">Rensth<i></i></a>
+        <p>Hosting game server dan bot dengan panel modern, deploy otomatis, dan pembayaran lokal.</p>
+      </div>
+      <div>
+        <h4>Produk</h4>
+        <a href="#game">Game Hosting</a>
+        <a href="#harga">Harga</a>
+        <a href="#panel">Panel</a>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <a href="#fitur">Fitur</a>
+        <a href="/ddos">Grafik DDoS</a>
+        <a href="#update">Update</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <h4>Akun</h4>
+        <a href="/auth/login">Masuk</a>
+        <a href="/auth/register">Daftar</a>
+        <a href="/account/billing/terms">Syarat &amp; Ketentuan</a>
+        <a href="/account/billing/privacy">Kebijakan Privasi</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="year">2026</span> Rensth — Game Server Hosting.</div>
+      <div>Dibuat dengan ♥ untuk gamers Indonesia.</div>
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="toTop" aria-label="Kembali ke atas">↑</button>
+
+<div class="modal-back" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">✕</button>
+    <span class="m-nest" id="mNest">Minecraft</span>
+    <h3 id="mTitle">Paper</h3>
+    <p class="m-desc" id="mDesc"></p>
+    <div class="m-sub">Yang kamu dapat</div>
+    <div class="m-feats" id="mFeats"></div>
+    <div class="m-sub">Daftar harga</div>
+    <div class="m-prices" id="mPrices"></div>
+    <div class="m-actions">
+      <a class="btn" href="/auth/login">Tertarik? Masuk &amp; Pesan →</a>
+      <a class="btn ghost" href="/account/billing/order">Lihat Toko</a>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="productsData">%%PRODUCTS_JSON%%</script>
+<script>
+(function(){
+  'use strict';
+  var doc = document;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress + topbar + back to top */
+  var progress = doc.getElementById('progress');
+  var topbar = doc.getElementById('topbar');
+  var toTop = doc.getElementById('toTop');
+  function onScroll(){
+    var h = doc.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop;
+    if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    if (topbar) topbar.classList.toggle('scrolled', y > 12);
+    if (toTop) toTop.classList.toggle('show', y > 600);
+  }
+  var scrollTick = false;
+  window.addEventListener('scroll', function(){
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function(){ onScroll(); scrollTick = false; });
+  }, {passive:true});
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
+
+  /* mobile nav */
+  var navToggle = doc.getElementById('navToggle');
+  var mobileMenu = doc.getElementById('mobileMenu');
+  if (navToggle && mobileMenu){
+    navToggle.addEventListener('click', function(){
+      var open = mobileMenu.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  /* reveal on scroll */
+  var revealEls = Array.prototype.slice.call(doc.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* hero typing effect */
+  var typedText = doc.getElementById('typedText');
+  if (typedText){
+    var phrases = ['say Selamat datang di Rensth!', 'list', 'plugins', 'tps'];
+    var pi = 0, ci = 0, deleting = false;
+    function type(){
+      var cur = phrases[pi];
+      if (!deleting){
+        ci++;
+        typedText.textContent = cur.slice(0, ci);
+        if (ci === cur.length){ deleting = true; setTimeout(type, 1500); return; }
+        setTimeout(type, 55 + Math.random() * 50);
+      } else {
+        ci--;
+        typedText.textContent = cur.slice(0, ci);
+        if (ci === 0){ deleting = false; pi = (pi + 1) % phrases.length; setTimeout(type, 350); return; }
+        setTimeout(type, 25);
+      }
+    }
+    if (reduce) typedText.textContent = phrases[0]; else setTimeout(type, 700);
+  }
+
+  /* wildcard spotlight (auto, bolak-balik) */
+  var wild = doc.getElementById('wild');
+  if (wild){
+    var gameBtns = Array.prototype.slice.call(doc.querySelectorAll('[data-game]'));
+    var products = [];
+    try { products = JSON.parse((doc.getElementById('productsData') || {}).textContent || '[]'); } catch(e) {}
+    var slides = gameBtns.map(function(btn){
+      var card = btn.closest ? btn.closest('.game-card') : null;
+      var img = card ? card.querySelector('.game-ico img') : null;
+      return {
+        name: btn.getAttribute('data-name') || '',
+        nest: btn.getAttribute('data-nest') || '',
+        desc: btn.getAttribute('data-desc') || '',
+        features: btn.getAttribute('data-features') || '',
+        nestId: btn.getAttribute('data-nest-id') || '',
+        icon: img ? img.getAttribute('src') : '/landing/logos/source.png',
+        btn: btn
+      };
+    }).filter(function(s){ return s.name; });
+    if (slides.length){
+      var body = doc.getElementById('wildBody'), ico = doc.getElementById('wildImg');
+      var elNest = doc.getElementById('wildNest'), elName = doc.getElementById('wildName'), elDesc = doc.getElementById('wildDesc');
+      var elPrice = doc.getElementById('wildPrice'), dots = doc.getElementById('wildDots');
+      var elTag = doc.getElementById('wildTag'), elOpen = doc.getElementById('wildOpen');
+      var at = 0, dir = 1, timer = null, paused = false, busy = false;
+      function priceFor(nestId){
+        var best = null;
+        products.forEach(function(p){
+          if (String(p.nest_id) === String(nestId) && p.monthly > 0 && (best === null || p.monthly < best.monthly)) best = p;
+        });
+        if (!best) return '—';
+        return best.monthly_txt || '—';
+      }
+      function paint(i){
+        var sl = slides[i];
+        elNest.textContent = sl.nest;
+        elName.textContent = sl.name;
+        var desc = sl.desc || '';
+        elDesc.textContent = desc.length > 130 ? desc.slice(0, 127) + '…' : desc;
+        ico.src = sl.icon;
+        ico.alt = 'Logo ' + sl.name;
+        elPrice.innerHTML = priceFor(sl.nestId) + ' <small>/bln</small>';
+        elOpen.onclick = function(){ sl.btn.click(); };
+        Array.prototype.forEach.call(dots.children, function(d, k){ d.classList.toggle('on', k === i); });
+      }
+      slides.forEach(function(sl, k){
+        var d = doc.createElement('button');
+        d.type = 'button'; d.className = 'wild-dot' + (k === 0 ? ' on' : '');
+        d.setAttribute('aria-label', 'Tampilkan ' + sl.name);
+        d.addEventListener('click', function(){ if (k === at) return; dir = k > at ? 1 : -1; go(k); });
+        dots.appendChild(d);
+      });
+      function go(next){
+        if (busy) return;
+        var prev = at;
+        at = next;
+        if (reduce){
+          paint(at);
+        } else {
+          busy = true;
+          body.classList.remove('in-l','in-r','out-l','out-r');
+          body.classList.add(dir > 0 ? 'out-l' : 'out-r');
+          setTimeout(function(){
+            paint(at);
+            body.classList.remove('out-l','out-r');
+            body.classList.add(dir > 0 ? 'in-r' : 'in-l');
+            requestAnimationFrame(function(){
+              requestAnimationFrame(function(){
+                body.classList.remove('in-l','in-r');
+                busy = false;
+              });
+            });
+          }, 220);
+        }
+      }
+      function tick(){
+        if (paused || busy || slides.length < 2) return;
+        var next = at + dir;
+        if (next >= slides.length){ dir = -1; next = at - 1; }
+        if (next < 0){ dir = 1; next = at + 1; }
+        if (next === at) return;
+        go(next);
+      }
+      paint(0);
+      if (!reduce && slides.length > 1){ timer = setInterval(tick, 3200); }
+      wild.addEventListener('mouseenter', function(){ paused = true; elTag.textContent = 'hover'; });
+      wild.addEventListener('mouseleave', function(){ paused = false; elTag.textContent = 'auto'; });
+      wild.addEventListener('focusin', function(){ paused = true; });
+      wild.addEventListener('focusout', function(){ paused = false; });
+    }
+  }
+
+  /* game filter + search */
+  var chips = doc.querySelectorAll('#gameChips .chip');
+  var searchInput = doc.getElementById('gameSearch');
+  var gameCards = Array.prototype.slice.call(doc.querySelectorAll('#gameGrid .game-card'));
+  var noResults = doc.getElementById('noResults');
+  var activeNest = 'all';
+  function applyGameFilter(){
+    var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    gameCards.forEach(function(card){
+      var nestOk = activeNest === 'all' || card.getAttribute('data-nest') === activeNest;
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var text = (card.textContent || '').toLowerCase();
+      var qOk = !q || name.indexOf(q) !== -1 || text.indexOf(q) !== -1;
+      var show = nestOk && qOk;
+      card.classList.toggle('hide', !show);
+      if (show) visible++;
+    });
+    if (noResults) noResults.hidden = visible !== 0 || gameCards.length === 0;
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeNest = chip.getAttribute('data-filter') || 'all';
+      applyGameFilter();
+    });
+  });
+  if (searchInput) searchInput.addEventListener('input', applyGameFilter);
+
+  /* game detail modal */
+  var PRODUCTS = [];
+  try {
+    var pd = doc.getElementById('productsData');
+    if (pd) PRODUCTS = JSON.parse(pd.textContent || '[]') || [];
+  } catch (err) { PRODUCTS = []; }
+  var modal = doc.getElementById('gameModal');
+  var modalClose = doc.getElementById('modalClose');
+  var mNest = doc.getElementById('mNest');
+  var mTitle = doc.getElementById('mTitle');
+  var mDesc = doc.getElementById('mDesc');
+  var mFeats = doc.getElementById('mFeats');
+  var mPrices = doc.getElementById('mPrices');
+  function renderPrices(nestId){
+    if (!mPrices) return;
+    mPrices.innerHTML = '';
+    var list = PRODUCTS.filter(function(p){ return String(p.nest_id) === String(nestId); });
+    if (!list.length) list = PRODUCTS.slice(0, 6);
+    if (!list.length){
+      var empty = doc.createElement('div');
+      empty.className = 'm-price-empty';
+      empty.textContent = 'Daftar harga paket sedang disiapkan. Masuk ke panel untuk melihat harga terbaru.';
+      mPrices.appendChild(empty);
+      return;
+    }
+    list.forEach(function(p){
+      var row = doc.createElement('div');
+      row.className = 'm-price';
+      var info = doc.createElement('div');
+      info.className = 'm-price-info';
+      var nm = doc.createElement('b');
+      nm.textContent = p.name;
+      var sp = doc.createElement('span');
+      sp.textContent = (p.cpu || '') + ' CPU · ' + (p.memory || '') + ' RAM · ' + (p.disk || '') + ' Disk';
+      info.appendChild(nm); info.appendChild(sp);
+      var val = doc.createElement('div');
+      val.className = 'm-price-val';
+      val.textContent = p.monthly_txt || '';
+      var sm = doc.createElement('small');
+      sm.textContent = '/bulan';
+      val.appendChild(sm);
+      row.appendChild(info); row.appendChild(val);
+      mPrices.appendChild(row);
+    });
+  }
+  function openModal(btn){
+    mNest.textContent = btn.getAttribute('data-nest') || 'Game';
+    mTitle.textContent = btn.getAttribute('data-name') || '';
+    mDesc.textContent = btn.getAttribute('data-desc') || 'Siap deploy di panel Rensth.';
+    var raw = (btn.getAttribute('data-features') || '').split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var base = ['Deploy otomatis', 'Konsol real-time', 'File manager', 'Backup & restore', 'Region ID & SG'];
+    var feats = base.concat(raw);
+    mFeats.innerHTML = '';
+    feats.forEach(function(f){
+      var span = doc.createElement('span');
+      span.textContent = f;
+      mFeats.appendChild(span);
+    });
+    renderPrices(btn.getAttribute('data-nest-id') || '');
+    modal.classList.add('open');
+    doc.body.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    doc.body.style.overflow = '';
+  }
+  doc.querySelectorAll('[data-game]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(btn); });
+  });
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  doc.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  /* panel showcase tabs */
+  var tabBtns = doc.querySelectorAll('#panelTabs .tab-btn');
+  var panes = doc.querySelectorAll('.pw-pane');
+  tabBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-tab');
+      tabBtns.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      panes.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-pane') === key); });
+      var sideItems = doc.querySelectorAll('.pw-side span');
+      var order = ['console','files','backup','database'];
+      var idx = order.indexOf(key);
+      sideItems.forEach(function(s, i){ s.classList.toggle('on', i === idx); });
+    });
+  });
+
+  /* pricing cycle toggle */
+  var cycleButtons = doc.querySelectorAll('#cycleToggle button');
+  var planCards = doc.querySelectorAll('#plansGrid .plan');
+  function rpFormat(num){
+    var n = Math.round(num);
+    var s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (n < 0 ? '-Rp ' : 'Rp ') + s;
+  }
+  cycleButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var cycle = btn.getAttribute('data-cycle');
+      cycleButtons.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      planCards.forEach(function(card){
+        var priceBox = card.querySelector('[data-price]');
+        var oldBox = card.querySelector('[data-old]');
+        if (!priceBox) return;
+        var monthly = parseFloat(card.getAttribute('data-monthly') || '0');
+        var yearlyAttr = card.getAttribute('data-yearly');
+        var val = monthly;
+        var suffix = '/bln';
+        if (cycle === 'yearly' && yearlyAttr){
+          val = parseFloat(yearlyAttr);
+          suffix = '/thn';
+        }
+        var numEl = priceBox.querySelector('.price-num');
+        var smallEl = priceBox.querySelector('small');
+        if (numEl) numEl.textContent = rpFormat(val);
+        if (smallEl) smallEl.textContent = suffix;
+        if (oldBox){
+          var strike = oldBox.querySelector('.strike');
+          if (strike && strike.textContent){
+            // show original monthly price struck when discounted, hide on yearly without original
+            if (cycle === 'yearly' && !yearlyAttr) oldBox.style.display = 'none';
+            else oldBox.style.display = '';
+          }
+        }
+      });
+    });
+  });
+
+  var yearEl = doc.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

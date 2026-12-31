@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafik DDoS — Rensth</title>
+<meta name="description" content="Rekapan grafik serangan DDoS yang berjalan dan selesai pada infrastruktur Rensth.">
+<meta name="theme-color" content="#dc2626">
+<link rel="icon" type="image/svg+xml" href="/favicons/logo.svg">
+<link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32">
+<style>
+:root{
+  --bg:#07070a; --panel:#111117; --line:rgba(255,255,255,.08);
+  --text:#f5f5f7; --muted:#a1a1b0; --primary:#dc2626; --primary-2:#ef4444; --primary-3:#fca5a5;
+  --font:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-display:Sora,Inter,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg) radial-gradient(900px 480px at 72% -120px, rgba(127,29,29,.32), transparent 70%) no-repeat; color:var(--text); line-height:1.65; font-family:var(--font); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+a{color:inherit; text-decoration:none}
+h1,h2,h3{font-family:var(--font-display); letter-spacing:-.025em; line-height:1.15; margin:0; font-weight:700}
+p{margin:0}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+.muted{color:var(--muted)}
+#topbar{position:sticky; top:0; z-index:50; background:rgba(7,7,10,.97); border-bottom:1px solid var(--line)}
+#topbar .wrap{display:flex; align-items:center; gap:26px; height:72px}
+.brand{font-family:var(--font-display); font-weight:700; font-size:20px; letter-spacing:-.02em; display:flex; align-items:center; gap:4px}
+.brand i{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--primary); box-shadow:0 0 12px rgba(220,38,38,.35)}
+.nav-links{display:flex; gap:4px; margin-left:8px; font-size:14px; color:var(--muted)}
+.nav-links a{padding:8px 12px; border-radius:8px; transition:.2s}
+.nav-links a:hover, .nav-links a.on{color:var(--text); background:rgba(255,255,255,.05)}
+.nav-cta{margin-left:auto; display:flex; gap:10px; align-items:center}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:600; font-size:14px; background:var(--primary); color:#fff; border:1px solid transparent; border-radius:11px; padding:10px 16px; transition:.2s}
+.btn:hover{background:var(--primary-2)}
+.btn.ghost{background:rgba(255,255,255,.03); border-color:var(--line); color:var(--text)}
+.btn.ghost:hover{background:rgba(255,255,255,.07)}
+main{padding:36px 0 60px}
+.kicker{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--primary-2); margin-bottom:10px}
+.lead{color:var(--muted); max-width:640px; margin-top:10px}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:28px 0 22px}
+.stat{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px}
+.stat b{display:block; font-family:var(--font-display); font-size:30px; line-height:1.1}
+.stat span{font-size:13px; color:var(--muted)}
+.stat.red b{color:#f87171}
+.stat.green b{color:#4ade80}
+.stat.primary b{color:var(--primary-3)}
+.grid{display:grid; grid-template-columns:1.35fr 1fr; gap:18px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; min-width:0}
+.card h2{font-size:17px; margin-bottom:4px}
+.card .sub{font-size:13px; color:var(--muted); margin-bottom:14px}
+.svg-wrap{overflow-x:auto}
+svg.chart{display:block; width:100%; min-width:560px; height:auto}
+.attack-list{display:flex; flex-direction:column; gap:10px}
+.attack{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:rgba(255,255,255,.02)}
+.attack-top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.attack-target{font-weight:600; font-size:14px}
+.attack-meta{font-size:12.5px; color:var(--muted)}
+.pill{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; border-radius:999px; padding:4px 10px}
+.pill.running{background:rgba(239,68,68,.15); color:#fca5a5}
+.pill.finished{background:rgba(74,222,128,.14); color:#86efac}
+.pill i{width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block}
+.pill.running i{animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.empty{padding:20px; text-align:center; color:var(--muted); font-size:13.5px; border:1px dashed var(--line); border-radius:12px}
+table{width:100%; border-collapse:collapse; font-size:13.5px}
+th{text-align:left; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; padding:10px 12px; border-bottom:1px solid var(--line)}
+td{padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+tr:last-child td{border-bottom:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px}
+.table-wrap{overflow-x:auto}
+footer{border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:13.5px}
+footer .wrap{display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between}
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">Rensth<i></i></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="/#fitur">Fitur</a>
+      <a href="/#game">Game</a>
+      <a href="/#harga">Harga</a>
+      <a href="/ddos" class="on">DDoS</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ghost" href="/auth/login">Masuk</a>
+      <a class="btn" href="/auth/login">Mulai Sekarang</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="kicker">Keamanan &amp; Mitigasi</span>
+    <h1>Grafik DDoS</h1>
+    <p class="lead">Rekapan serangan DDoS yang sedang berjalan dan yang sudah selesai ditangani oleh sistem mitigasi Rensth. Data di halaman ini diperbarui otomatis dari panel; notifikasi realtime ke Discord hanya dikirim dari menu admin.</p>
+
+    %%SUMMARY%%
+
+    <div class="grid">
+      <section class="card" aria-label="Grafik serangan DDoS">
+        <h2>Grafik Serangan 14 Hari Terakhir</h2>
+        <p class="sub">Jumlah serangan selesai per hari beserta puncak traffic.</p>
+        <div class="svg-wrap">
+          %%CHART%%
+        </div>
+      </section>
+
+      <section class="card" id="berjalan" aria-label="Serangan berjalan">
+        <h2>Sedang Berjalan</h2>
+        <p class="sub">Serangan yang saat ini masih aktif dan sedang dimitigasi.</p>
+        %%RUNNING%%
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:18px" aria-label="Serangan selesai">
+      <h2>Serangan Selesai</h2>
+      <p class="sub">Riwayat serangan yang sudah selesai ditangani.</p>
+      %%FINISHED%%
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Rensth — Game Server Hosting.</div>
+    <div><a href="/" style="color:var(--text)">← Kembali ke Landing Page</a></div>
+  </div>
+</footer>
+</body>
+</html>

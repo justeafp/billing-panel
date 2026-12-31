@@ -46,6 +46,8 @@ Customers pick a plan, choose a location, pay, and their server is deployed auto
 
 The production installation is managed by Rensth on its own infrastructure.
 
+Panduan instalasi lengkap (panel, landing page Rust, Wings, Nginx, Web Hosting, DDoS Monitor): lihat [INSTALL.md](INSTALL.md).
+
 For development:
 
 ```bash
