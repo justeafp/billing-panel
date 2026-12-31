@@ -11,6 +11,15 @@ php artisan rensth:notify-update
 
 Gunakan `--dry-run` untuk melihat payload sebelum dikirim.
 
+## 2027-01-01 - Auto installer gaya pterodactyl-installer
+
+- **Installer satu baris**: `bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh)` — menu interaktif untuk install panel, install Wings, install keduanya di mesin yang sama, atau uninstall. Diuji end-to-end di container Debian 13 (73 pemeriksaan: unit systemd, nginx, `.env`, permission, panggilan artisan, hingga uninstall).
+- **Bisa langsung pilih aksi**: `... install.sh panel`, `wings`, `both`, `uninstall` tanpa lewat menu, dan mode unattended (`RENSTH_UNATTENDED=true` + variabel `FQDN`, `MYSQL_*`, `user_*`, dll) untuk otomasi.
+- **Installer panel**: memasang PHP 8.4 (repo Sury untuk Debian / PPA ondrej untuk Ubuntu), MariaDB, Redis, Nginx, Composer, Node 22 + pnpm, clone repo ke `/var/www/rensth`, membuat database & user, mengisi `.env`, migrasi + seeder, membuat admin awal, build frontend (fallback ke `vite.lowmem.config.ts` kalau RAM kurang), build landing Rust + `rensth-landing.service`, `rensth-queue.service`, cron scheduler, dan vhost Nginx (`/` landing, `/_rensth_auth`, `/ddos`).
+- **Installer Wings**: memasang Docker CE + binary Wings terbaru, `wings.service`, dan opsi konfigurasi otomatis lewat `wings configure` (URL panel, ID node, Application API key) atau salin YAML manual dari Admin → Nodes.
+- **Uninstall**: menghapus service, vhost, cron, binary landing, dan opsional folder instalasi serta database; Wings menghapus binary + `/etc/pterodactyl` tanpa menyentuh data server di `/var/lib/pterodactyl`.
+- **README & INSTALL.md**: bagian **Instalasi (Auto Installer)** dengan menu, rincian langkah, contoh unattended, dan catatan `/_rensth_auth` pada contoh Nginx manual.
+
 ## 2026-12-31 - Node test aktif, domain Cloudflare, paket 2 GB & 3 GB, dan DDoS Monitor
 
 - **Node test Wings aktif**: Wings v1.13.6 terpasang dan berjalan sebagai layanan `wings.service` di node "Node Test" (FQDN 127.0.0.1, port daemon 8080, SFTP 2022) dengan 10 alokasi port. Panel terhubung ke Wings dan siap dipakai uji coba.
