@@ -581,7 +581,7 @@ fn render_products(snap: &Snapshot) -> String {
              <a class=\"btn ghost\" href=\"/auth/login\">Pesan di panel →</a></article>",
             delay = (i % 6) * 50,
             cats = cats,
-            rec_cls = if is_recommended { " rec" } else { "" },
+            rec_cls = if is_recommended { " plan--rec" } else { "" },
             rec_badge = rec_badge,
             name = esc(&p.name),
             monthly = monthly_final,
