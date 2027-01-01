@@ -11,6 +11,10 @@ php artisan rensth:notify-update
 
 Gunakan `--dry-run` untuk melihat payload sebelum dikirim.
 
+## 2027-01-01 - Perbaikan kartu paket "Rekomendasi" di landing page
+
+- Kartu paket **Rekomendasi** di landing page tidak lagi menutupi toggle **Bulanan/Tahunan** dan harga paket lain. Sebelumnya class pill badge `.rec` ikut terpasang di seluruh kartu, sehingga elips merah badge meluber ke seluruh kartu; sekarang kartu memakai modifiernya sendiri (`.plan--rec`) dan gaya pill dibatasi ke `.plan-badges .rec`.
+
 ## 2027-01-01 - Auto installer gaya pterodactyl-installer
 
 - **Installer satu baris**: `bash <(curl -s https://raw.githubusercontent.com/justeafp/billing-panel/main/install.sh)` — menu interaktif untuk install panel, install Wings, install keduanya di mesin yang sama, atau uninstall. Diuji end-to-end di container Debian 13 (73 pemeriksaan: unit systemd, nginx, `.env`, permission, panggilan artisan, hingga uninstall).
